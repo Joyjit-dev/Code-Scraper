@@ -1,0 +1,3 @@
+[console_scripts]
+ytframe-code = ytframe_ocr.codecli:main
+ytframe-ocr = ytframe_ocr.cli:main

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytframe-ocr"
+version = "0.5.0"
+description = "Watch a coding tutorial locally, read the code inside the editor, and keep numbered local source files in sync with it - plus a caption/on-screen-text mode."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ytframe-ocr contributors" }]
+keywords = ["youtube", "ocr", "livestream", "code", "screen-capture", "offline"]
+dependencies = [
+  "yt-dlp>=2024.8.6",
+  "numpy>=1.24",
+  "pillow>=10.0",
+  "rapidocr-onnxruntime>=1.3.24",
+  "imageio-ffmpeg>=0.5.1",
+]
+
+[project.optional-dependencies]
+tesseract = ["pytesseract>=0.3.10"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+ytframe-ocr = "ytframe_ocr.cli:main"
+ytframe-code = "ytframe_ocr.codecli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
